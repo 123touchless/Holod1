@@ -1,7 +1,8 @@
-﻿define e = Character("Люся")
-define p = Character("Проводник")
-define s = Character("Снежок")
-default score = 0
+﻿init:
+    define e = Character("Люся")
+    define p = Character("Проводник")
+    define s = Character("Снежок")
+    default score = 0
 
 screen timeskip(text="Несколько часов спустя..."):
     add Solid("#000")
@@ -16,6 +17,7 @@ screen timeskip(text="Несколько часов спустя..."):
 
 
 label start:
+    play music "bg.mp3" fadein 2.0
     scene poezd with fade
     "Поезд едет по снежным лесам в горах."
     "За окном очень холодно, около -42 градусов."
@@ -93,6 +95,7 @@ label sad_scene:
     show jenshina at left with moveinleft
     e "А где Снежок..."
     show machinist at right with moveinright
+    stop music fadeout 1.5
     e "Извините, не видели ли Вы молодого человека в шаке со светлыми волосами?"
     p "Я его не видел... Но дверь вагона была открыта. Я не придал значение...Быть может он вышел!?"
     e "Пожалуйста, откройте дверь, скорее!"
@@ -101,6 +104,7 @@ label sad_scene:
 
     show cuty_boy_snow at left
     show jenshina at right with moveinright
+    play sound "wind.mp3"
     e "Что ты здесь делаешь?! Тут больше 10 минут находится нельзя!!"
     e "Ты..."
     s "Так вот я и греюсь... Деврь закрыли."
@@ -123,6 +127,7 @@ label sad_scene:
     scene poezd_vnutri
     show machinist at left
     show jenshina at right with moveinright
+    play music "bg.mp3" fadein 2.0
     e "У нас появился свет?"
     p "Да, нам поступило сообщение, что завтра приедет спасательный поезд."
     p "А где тот парнишка?"
@@ -140,13 +145,17 @@ label sad_scene:
     p "Думаю это имеет смысл...Угля для того, чтобы согреться понядобиться меньше."
     p "Сейчас соберу всех в одно место."
     hide machinist at right with moveoutright
-    show cuty_boy at right with moveinright
 
     show screen timeskip("Спустя 20 минут...")
+    hide cuty_boy
+    hide jenshina
     pause 2.5
     hide screen timeskip
     scene poezd_people
-    
+    show cuty_boy at right with moveinright
+    show jenshina at left
+
+
     s "Я даже немного волнуюсь от такого количества людей..."
     e "А ты обычно один?"
     s "По-моему я не общался с людьми больше 10 лет..."
@@ -163,8 +172,12 @@ label sad_scene:
 
     show screen timeskip("Спустя некоторое количество времени...")
     pause 2.5
+    hide cuty_boy
+    hide jenshina
     hide screen timeskip
     scene poezd_night
+    show cuty_boy at right
+    show jenshina at left
 
     e "Да уж...Теперь точно не очень уютно. Хотя бы безопасно."
     s "Ночью не так страшно,как может казаться. Да и полярная ночь в этих краях длинная."
@@ -179,9 +192,11 @@ label sad_scene:
 
     show screen timeskip("На следующий день приезжвает помощь и поезд продолжает путь...")
     pause 2.5
-    hide screen timeskip
     hide cuty_boy
-    scene poezd_poezd_vnutri
+    hide jenshina
+    hide screen timeskip
+    scene poezd_vnutri
+    show jenshina at left
     show machinist at right with moveinright
 
     e "Извините, а Вы не видели юношу, Снежка?"
